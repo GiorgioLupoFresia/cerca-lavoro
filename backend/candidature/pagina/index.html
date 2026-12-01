@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidature</title>
+<style>
+  :root {
+    --sfondo: #f6f7fb; --carta: #ffffff; --testo: #1b1f2a; --secondario: #5b6273; --tenue: #8a90a0; --bordo: #e3e6ee;
+    --indaco: #4f46e5; --indaco-chiaro: #eef0ff; --verde: #0f8a5f; --verde-chiaro: #e6f6ef; --ambra: #a15c00; --ambra-chiaro: #fff4e0;
+    --rosso: #b42318; --rosso-chiaro: #fdecea; --grigio-chiaro: #f0f1f5; --ombra: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --sfondo: #0f1117; --carta: #171a23; --testo: #e7e9ef; --secondario: #a8aebd; --tenue: #7c8294; --bordo: #2a2f3c;
+      --indaco: #8b84ff; --indaco-chiaro: #23224a; --verde: #3ccf91; --verde-chiaro: #133227; --ambra: #f0b45a; --ambra-chiaro: #3a2a12;
+      --rosso: #ff7b6e; --rosso-chiaro: #3b1714; --grigio-chiaro: #222634; --ombra: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  a { color: var(--indaco); }
+  body { margin: 0; background: var(--sfondo); color: var(--testo); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--carta); border-bottom: 1px solid var(--bordo); }
+  .barra { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 18px; margin: 0; margin-right: auto; }
+  nav { display: flex; gap: 4px; }
+  nav button { border: 0; background: none; color: var(--secondario); padding: 8px 12px; border-radius: 8px; font: inherit; cursor: pointer; }
+  nav button.attivo { background: var(--indaco-chiaro); color: var(--indaco); font-weight: 600; }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .riassunto { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .numero { background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; padding: 12px 14px; box-shadow: var(--ombra); cursor: pointer; }
+  .numero.scelto { border-color: var(--indaco); }
+  .numero b { display: block; font-size: 24px; line-height: 1.1; }
+  .numero span { color: var(--secondario); font-size: 13px; }
+  .comandi { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .lavoro { color: var(--secondario); font-size: 13px; }
+  .scheda { background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: var(--ombra); }
+  .testa { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .titolo { font-weight: 650; font-size: 16px; }
+  .azienda { color: var(--secondario); }
+  .pillola { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--grigio-chiaro); color: var(--secondario); white-space: nowrap; }
+  .p-da_rivedere { background: var(--indaco-chiaro); color: var(--indaco); }
+  .p-da_inviare_tu { background: var(--ambra-chiaro); color: var(--ambra); }
+  .p-inviata { background: var(--verde-chiaro); color: var(--verde); }
+  .p-scartata { background: var(--grigio-chiaro); color: var(--tenue); }
+  .p-scaduta { background: var(--grigio-chiaro); color: var(--tenue); }
+  .dati { display: flex; gap: 6px 14px; flex-wrap: wrap; margin: 10px 0; color: var(--secondario); font-size: 13.5px; }
+  .dati b { color: var(--testo); font-weight: 600; }
+  .avviso { font-size: 13px; color: var(--ambra); margin: 4px 0; }
+  .mancanti { font-size: 13px; color: var(--secondario); margin: 4px 0; }
+  .etichetta { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--bordo); margin: 2px 2px 0 0; }
+  .azioni { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  button.p, a.p { font: inherit; font-size: 14px; border-radius: 9px; padding: 8px 14px; border: 1px solid var(--bordo); background: var(--carta); color: var(--testo); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  button.p:hover, a.p:hover { border-color: var(--indaco); }
+  button.principale { background: var(--indaco); border-color: var(--indaco); color: #fff; }
+  button.pericolo { color: var(--rosso); }
+  button:disabled { opacity: .5; cursor: default; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--indaco); font-size: 14px; }
+  pre.lettera { white-space: pre-wrap; font: 14px/1.55 Georgia, "Times New Roman", serif; background: var(--grigio-chiaro); padding: 14px; border-radius: 10px; margin: 8px 0 0; }
+  textarea { width: 100%; min-height: 70px; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--bordo); background: var(--carta); color: var(--testo); margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--bordo); font-size: 14px; vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--tenue); background: var(--grigio-chiaro); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .barra-voto { height: 6px; border-radius: 3px; background: var(--grigio-chiaro); overflow: hidden; width: 80px; display: inline-block; vertical-align: middle; margin-left: 6px; }
+  .barra-voto i { display: block; height: 100%; background: var(--indaco); }
+  .tabella-scorre { overflow-x: auto; }
+  .vuoto { text-align: center; color: var(--secondario); padding: 40px 10px; }
+  .messaggio { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--testo); color: var(--carta); padding: 10px 16px; border-radius: 10px; max-width: 92vw; white-space: pre-line; font-size: 14px; display: none; z-index: 10; }
+  input[type=search], select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--bordo); background: var(--carta); color: var(--testo); }
+  .paesi { max-width: 1100px; margin: 0 auto; padding: 0 16px 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .paesi .etichetta-paesi { color: var(--tenue); font-size: 13px; margin-right: 2px; }
+  .interruttore { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13.5px; padding: 5px 12px 5px 6px; border-radius: 999px;
+    border: 1px solid var(--bordo); background: var(--carta); color: var(--secondario); cursor: pointer; transition: border-color .15s, background .15s; }
+  .interruttore .levetta { width: 30px; height: 18px; border-radius: 999px; background: var(--grigio-chiaro); border: 1px solid var(--bordo); position: relative; transition: background .15s; }
+  .interruttore .levetta::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--tenue); transition: transform .15s, background .15s; }
+  .interruttore.acceso { color: var(--testo); border-color: var(--indaco); }
+  .interruttore.acceso .levetta { background: var(--indaco); border-color: var(--indaco); }
+  .interruttore.acceso .levetta::after { transform: translateX(12px); background: #fff; }
+  .interruttore:focus-visible { outline: 2px solid var(--indaco); outline-offset: 2px; }
+  .nascoste { color: var(--tenue); font-size: 13px; }
+  @media (max-width: 640px) { .nascondi-telefono { display: none; } h1 { width: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <h1>Candidature</h1>
+    <nav>
+      <button data-vista="candidature" class="attivo">Candidature</button>
+      <button data-vista="annunci">Annunci</button>
+      <button data-vista="aziende">Aziende</button>
+      <button data-vista="collegamenti" hidden>Collegamenti</button>
+    </nav>
+  </div>
+  <div class="paesi" id="paesi" aria-label="Paesi da cercare e mostrare"></div>
+</header>
+<main id="contenuto"></main>
+<div class="messaggio" id="messaggio"></div>
+<script>
+const STATI = { da_rivedere: "Da rivedere", da_inviare_tu: "Da inviare da te", inviata: "Inviate", scartata: "Scartate", scaduta: "Scadute" };
+const VARIANTI = { italia: "Italia", svizzera: "Svizzera", uk: "Regno Unito", usa: "USA" };
+let vista = "candidature", filtro = "da_rivedere", ricerca = "", datiCand = null, timer = null;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const euro = (n) => n == null ? "" : new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0, useGrouping: "always" }).format(n) + " €";
+
+function avvisa(testo) {
+  const m = $("#messaggio"); m.textContent = testo; m.style.display = "block";
+  clearTimeout(avvisa.t); avvisa.t = setTimeout(() => (m.style.display = "none"), 5000);
+}
+async function chiama(url, corpo) {
+  const r = await fetch(url, corpo ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) } : {});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  return r.json();
+}
+
+// Testo per Claude: negli appunti; se il browser non lo permette (pagina non sicura), in una finestra da copiare a mano
+async function copia(testo) {
+  try { await navigator.clipboard.writeText(testo); avvisa("📋 Copiato. Apri Claude, allega il tuo CV e incolla (Ctrl+V)."); return; } catch (e) { /* sotto */ }
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px";
+  d.innerHTML = `<div style="background:var(--carta);color:var(--testo);border-radius:12px;padding:16px;max-width:720px;width:100%">
+    <b>Copia questo testo</b> (è già selezionato: Ctrl+C, o tieni premuto sul telefono)
+    <textarea style="min-height:50vh" readonly></textarea><div class="azioni"><button class="p principale">Chiudi</button></div></div>`;
+  $("textarea", d).value = testo;
+  $("button", d).addEventListener("click", () => d.remove());
+  document.body.appendChild(d);
+  $("textarea", d).select();
+}
+
+function finestra(html) {
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px";
+  d.innerHTML = `<div style="background:var(--carta);color:var(--testo);border-radius:12px;padding:16px;max-width:720px;width:100%;max-height:92vh;overflow:auto">${html}</div>`;
+  document.body.appendChild(d);
+  return d;
+}
+
+// «Copia per Claude»: se dell'annuncio c'è solo il riassunto, prima si va all'annuncio a copiare la descrizione completa
+// (come per le candidature del programma), altrimenti CV e lettera vengono generici
+async function perClaude(id, url) {
+  let r;
+  try { r = await chiama("/api/per_claude", { id }); } catch (e) { avvisa(e.message); return; }
+  if (r.completa) { copia(r.testo); return; }
+  const d = finestra(`<b>Di questo annuncio c'è solo il riassunto</b>
+    <p class="mancanti">Senza la descrizione completa CV e lettera vengono generici. 1) <a href="${esc(url)}" target="_blank">Apri l'annuncio ↗</a>
+      2) seleziona e copia tutta la descrizione (mansioni, requisiti…) 3) incollala qui sotto.</p>
+    <textarea style="min-height:35vh" placeholder="Incolla qui tutta la descrizione dell'annuncio"></textarea>
+    <div class="azioni"><button class="p principale" data-ok>📋 Salva e copia per Claude</button>
+      <button class="p" data-lo-stesso>Copia lo stesso (solo riassunto)</button><button class="p" data-chiudi>Annulla</button></div>`);
+  $("[data-chiudi]", d).addEventListener("click", () => d.remove());
+  $("[data-lo-stesso]", d).addEventListener("click", () => { d.remove(); copia(r.testo); });
+  $("[data-ok]", d).addEventListener("click", async () => {
+    try { const x = await chiama("/api/per_claude", { id, descrizione: $("textarea", d).value }); d.remove(); copia(x.testo); }
+    catch (e) { avvisa(e.message); }
+  });
+  $("textarea", d).focus();
+}
+
+// ---------- Collegamenti (solo nella modalità «Claude»: chi ha il CV del programma usa il file .env come sempre) ----------
+async function vistaCollegamenti(el) {
+  const d = await chiama("/api/collegamenti"), s = d.stato;
+  const segno = (si) => si ? `<span class="pillola p-inviata">collegato</span>` : `<span class="pillola p-scartata">da collegare</span>`;
+  const nomi = { it: "Italia", ch: "Svizzera", gb: "Regno Unito", us: "Stati Uniti" };
+  const paesi = d.paesi.length ? d.paesi : ["it"];
+  const campo = (nome, segnaposto, tipo = "password") => `<div class="comandi"><input type="${tipo}" data-campo="${nome}" placeholder="${segnaposto}" autocomplete="off" style="flex:1;min-width:220px;font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--bordo);background:var(--carta);color:var(--testo)">
+      <button class="p principale" data-salva="${nome}">Salva</button></div>`;
+  el.innerHTML = `
+    <div class="scheda"><div class="testa"><div class="titolo">Jooble: gli annunci di tutti i siti</div>${segno(paesi.some((p) => s["jooble_" + p]))}</div>
+      <p class="mancanti">Serve una chiave gratuita per ogni paese in cui cerchi. Vai su <a href="https://jooble.org/api/about" target="_blank">jooble.org/api/about ↗</a>,
+        compila il modulo scegliendo il paese e incolla qui la chiave che ti arriva per email.</p>
+      ${paesi.map((p) => `<p><b>${esc(nomi[p] || p)}</b> ${segno(s["jooble_" + p])}</p>${campo("jooble_" + p, "Chiave di Jooble per " + (nomi[p] || p))}
+        <div class="azioni"><button class="p" data-prova="jooble_${p}">Prova</button></div>`).join("")}</div>
+    <div class="scheda"><div class="testa"><div class="titolo">LinkedIn, Indeed e altri: gli avvisi via email</div>${segno(s.email_indirizzo && s.email_password)}</div>
+      <p class="mancanti">1) Su LinkedIn cerca il lavoro che vuoi, attiva «Avviso offerte» e nelle impostazioni dell'avviso scegli <b>email, ogni giorno</b>
+        (lo stesso su Indeed o InfoJobs). 2) Il programma legge quelle email da Gmail, <b>solo in lettura</b>: attiva la verifica in due passaggi
+        e crea una <a href="https://myaccount.google.com/apppasswords" target="_blank">password per le app ↗</a> (16 lettere).
+        In Gmail → Impostazioni → «Inoltro e POP/IMAP» l'IMAP deve essere attivo.</p>
+      ${campo("email_indirizzo", "Il tuo indirizzo Gmail", "email")}${campo("email_password", "Password per le app (16 lettere)")}
+      <div class="azioni"><button class="p" data-prova="email">Prova</button></div></div>
+    <div class="scheda"><div class="testa"><div class="titolo">Telegram (facoltativo): gli annunci nuovi ogni mattina</div>${segno(s.telegram)}</div>
+      <p class="mancanti">In Telegram apri <b>@BotFather</b>, scrivi <code>/newbot</code>, scegli un nome e incolla qui il token che ti dà. Poi scrivi un messaggio al tuo bot.</p>
+      ${campo("telegram", "Token del bot")}
+      <div class="azioni"><button class="p" data-prova="telegram">Prova</button></div></div>
+    <p class="nascoste">Le chiavi restano solo su questo PC (file .env) e la pagina non le mostra più dopo averle salvate.</p>`;
+  el.querySelectorAll("[data-salva]").forEach((b) => b.addEventListener("click", async () => {
+    const valore = $(`[data-campo="${b.dataset.salva}"]`, el).value;
+    try { avvisa((await chiama("/api/collegamenti", { nome: b.dataset.salva, valore })).messaggio); disegna(); } catch (e) { avvisa(e.message); }
+  }));
+  el.querySelectorAll("[data-prova]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true; avvisa("Provo…");
+    try { const r = await chiama("/api/collegamenti/prova", { nome: b.dataset.prova, parole: d.ruolo, luogo: d.luogo }); avvisa(r.messaggio); }
+    catch (e) { avvisa(e.message); }
+    b.disabled = false;
+  }));
+}
+
+// ---------- Paesi accesi e spenti ----------
+let cfg ={ ha_cv: true, ha_modello: true };
+async function disegnaPaesi() {
+  const el = $("#paesi");
+  try {
+    const d = await chiama("/api/impostazioni");
+    cfg = d;
+    el.innerHTML = `<span class="etichetta-paesi">Paesi:</span>` + Object.entries(d.nomi).map(([k, nome]) =>
+      `<button class="interruttore ${d.paesi[k] ? "acceso" : ""}" role="switch" aria-checked="${d.paesi[k]}" data-paese="${k}" title="${d.paesi[k] ? "Acceso: lo cerco, lo preparo e lo mostro" : "Spento: non lo cerco, non lo preparo e non lo mostro"}"><span class="levetta"></span>${esc(nome)}</button>`).join("");
+    el.querySelectorAll("[data-paese]").forEach((b) => b.addEventListener("click", async () => {
+      b.disabled = true;
+      try { avvisa((await chiama("/api/impostazioni/paese", { codice: b.dataset.paese, acceso: b.getAttribute("aria-checked") !== "true" })).messaggio); }
+      catch (e) { avvisa(e.message); }
+      await disegnaPaesi(); disegna();
+    }));
+  } catch (e) { el.innerHTML = ""; }
+}
+
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("attivo", x === b));
+  vista = b.dataset.vista; disegna();
+}));
+
+async function disegna() {
+  clearTimeout(timer);
+  const el = $("#contenuto");
+  try {
+    if (vista === "candidature") await vistaCandidature(el);
+    else if (vista === "annunci") await vistaAnnunci(el);
+    else if (vista === "collegamenti") await vistaCollegamenti(el);
+    else await vistaAziende(el);
+  } catch (e) { el.innerHTML = `<div class="vuoto">Il programma non risponde: ${esc(e.message)}</div>`; }
+}
+
+// ---------- Candidature ----------
+async function vistaCandidature(el) {
+  datiCand = await chiama("/api/candidature");
+  const c = datiCand.conteggi, lav = datiCand.lavoro;
+  const elenco = datiCand.candidature.filter((x) => !filtro || x.stato === filtro);
+  el.innerHTML = `
+    <div class="riassunto">${Object.entries(STATI).map(([k, v]) =>
+      `<div class="numero ${filtro === k ? "scelto" : ""}" data-filtro="${k}"><b>${c[k] || 0}</b><span>${v}</span></div>`).join("")}</div>
+    <div class="comandi">
+      ${cfg.ha_cv ? `<button class="p principale" data-cmd="prepara">✍️ Prepara 3 candidature</button>` : ""}
+      <button class="p" data-cmd="cerca">🔎 Cerca annunci nuovi</button>
+      <span class="lavoro">${lav.in_corso ? "⏳ " + esc(lav.in_corso) + "…" : lav.esito ? "✓ " + esc(lav.esito) : ""}</span>
+    </div>
+    ${datiCand.nascoste ? `<p class="nascoste">${datiCand.nascoste} candidature dei paesi spenti non sono mostrate.</p>` : ""}
+    ${elenco.length ? elenco.map(schedaCand).join("") : `<div class="vuoto">Nessuna candidatura in «${esc(STATI[filtro] || "")}».</div>`}`;
+  el.querySelectorAll("[data-filtro]").forEach((d) => d.addEventListener("click", () => { filtro = filtro === d.dataset.filtro ? "" : d.dataset.filtro; disegna(); }));
+  el.querySelectorAll("[data-cmd]").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    try { const r = await chiama(b.dataset.cmd === "prepara" ? "/api/prepara" : "/api/cerca", { quanti: 3 }); avvisa(r.messaggio); } catch (e) { avvisa(e.message); }
+    disegna();
+  }));
+  el.querySelectorAll("[data-azione]").forEach((b) => b.addEventListener("click", () => azione(b)));
+  if (lav.in_corso) timer = setTimeout(disegna, 5000);
+}
+
+function schedaCand(x) {
+  const a = x.annuncio, az = x.azienda || {}, pc = x.parole_chiave || {};
+  const conferma = x.come.modo === "email" ? "✅ Conferma e invia" : "✅ Va bene, la mando io";
+  const pdf = x.file.map((f) => `<a class="p" target="_blank" href="/api/file/${encodeURIComponent(x.cartella)}/${encodeURIComponent(f)}">📄 ${f.startsWith("CV") ? "CV" : "Lettera"}</a>`).join("");
+  let pulsanti = "";
+  const lettera = x.ha_lettera ? `<button class="p" data-azione="mostra-modifica" data-c="${x.cartella}">✏️ Modifica la lettera</button>`
+    : `<button class="p${x.come.modo === "email" ? " principale" : ""}" data-azione="lettera" data-c="${x.cartella}">✍️ Scrivi la lettera</button>`;
+  if (x.stato === "da_rivedere") pulsanti = `${x.come.modo === "email" && !x.ha_lettera ? "" : `<button class="p principale" data-azione="conferma" data-c="${x.cartella}">${conferma}</button>`}
+      ${lettera}
+      <button class="p" data-azione="mostra-descrizione" data-c="${x.cartella}">📋 Incolla la descrizione</button>
+      <button class="p" data-azione="scaduta" data-c="${x.cartella}" title="Hai aperto l'annuncio e non accetta più candidature">⌛ Scaduto</button>
+      <button class="p pericolo" data-azione="scarta" data-c="${x.cartella}">🗑 Scarta</button>`;
+  else if (x.stato === "da_inviare_tu") pulsanti = `<a class="p principale" style="color:#fff;background:var(--indaco);border-color:var(--indaco)" target="_blank" href="${esc(x.come.dove)}">↗ Apri il modulo</a>
+      <button class="p" data-azione="inviata" data-c="${x.cartella}">📬 L'ho inviata</button>
+      <button class="p" data-azione="scaduta" data-c="${x.cartella}" title="Hai aperto l'annuncio e non accetta più candidature">⌛ Scaduto</button>
+      <button class="p pericolo" data-azione="scarta" data-c="${x.cartella}">🗑 Scarta</button>`;
+  return `<div class="scheda" id="s-${esc(x.cartella)}">
+    <div class="testa">
+      <div><div class="titolo">${esc(a.titolo)}</div><div class="azienda">${esc(a.azienda || "azienda non indicata")} · ${esc(a.luogo || "")}</div></div>
+      <span class="pillola p-${x.stato}">${esc(STATI[x.stato] || x.stato)}</span>
+    </div>
+    <div class="dati">
+      ${az.punteggio != null ? `<span>Posto dove crescere <b>${az.punteggio}/100</b> <span class="nascondi-telefono">(dati veri ${az.completezza}%)</span></span>` : ""}
+      ${a.stipendio_annuo_eur ? `<span>Stipendio <b>≈ ${euro(a.stipendio_annuo_eur)}</b>/anno</span>` : ""}
+      <span>CV ${esc(VARIANTI[x.variante_cv] || x.variante_cv)} <b>${x.ats}/100</b> ATS</span>
+      ${pc.percentuale != null ? `<span>Parole chiave nel CV <b>${pc.percentuale}%</b></span>` : ""}
+      <span>${x.ha_lettera ? `Lettera in <b>${x.lingua === "it" ? "italiano" : "inglese"}</b>${x.lettera_autore === "modello di riserva" ? " (versione semplice)" : ""}` : "Lettera <b>da scrivere</b> se ti interessa"}</span>
+      ${x.sollecito ? `<span class="pillola p-da_inviare_tu">⏰ da sollecitare</span>` : ""}
+    </div>
+    ${(a.avvertenze || []).map((v) => `<div class="avviso">⚠️ ${esc(v)}</div>`).join("")}
+    ${a.descrizione === "riassunto" && x.stato === "da_rivedere" ? `<div class="avviso">📋 Di questo annuncio c'è solo il riassunto, quindi nel CV mancano le sue parole chiave.
+      <a href="${esc(a.url)}" target="_blank">Apri l'annuncio ↗</a>, copia tutta la descrizione e incollala qui sotto.</div>` : ""}
+    ${(pc.presenti || []).length ? `<div class="mancanti">Nel CV con le parole dell'annuncio: ${pc.presenti.map((m) => `<span class="etichetta">✓ ${esc(m)}</span>`).join("")}</div>` : ""}
+    ${(pc.mancanti || []).length ? `<div class="mancanti">L'annuncio chiede anche: ${pc.mancanti.map((m) => `<button class="etichetta" style="cursor:pointer;background:none;color:inherit" data-azione="conosco" data-c="${x.cartella}" data-competenza="${esc(m)}" title="Clicca se la conosci davvero">${esc(m)} · la conosco</button><button class="etichetta" style="cursor:pointer;background:none;color:inherit" data-azione="imparo" data-c="${x.cartella}" data-competenza="${esc(m)}" title="La stai imparando: nel CV come «In apprendimento»">la sto imparando</button>`).join("")} — non nel tuo CV: scegli solo se è vero, e rifaccio il CV.</div>` : ""}
+    <div class="mancanti">${esc(x.come.spiegazione)}${x.come.dove ? ` <a href="${esc(x.come.dove)}" target="_blank">${x.come.modo === "email" ? esc(x.come.dove) : "annuncio ↗"}</a>` : ""}</div>
+    ${x.modifica ? `<div class="mancanti">✏️ Lettera rifatta con la tua richiesta: «${esc(x.modifica)}»</div>` : ""}
+    ${x.ha_lettera ? `<details><summary>Leggi la lettera</summary><pre class="lettera">${esc(x.lettera)}</pre></details>` : ""}
+    <div class="azioni">${pdf}${pulsanti}</div>
+    <div class="modifica" hidden><textarea placeholder="Cosa cambiare? es. «più breve», «cita il progetto della flotta», «tono più formale»"></textarea>
+      <div class="azioni"><button class="p principale" data-azione="modifica" data-c="${x.cartella}">Rifai la lettera</button></div></div>
+    <div class="descrizione" ${a.descrizione === "riassunto" && x.stato === "da_rivedere" ? "" : "hidden"}><textarea placeholder="Incolla qui tutta la descrizione dell'annuncio (requisiti, mansioni…)"></textarea>
+      <div class="azioni"><button class="p principale" data-azione="descrizione" data-c="${x.cartella}">Rifai il CV con la descrizione</button></div></div>
+  </div>`;
+}
+
+async function azione(b) {
+  const cartella = b.dataset.c, tipo = b.dataset.azione, scheda = document.getElementById("s-" + cartella);
+  if (tipo === "mostra-modifica") { const m = $(".modifica", scheda); m.hidden = !m.hidden; if (!m.hidden) $("textarea", m).focus(); return; }
+  if (tipo === "mostra-descrizione") { const m = $(".descrizione", scheda); m.hidden = !m.hidden; if (!m.hidden) $("textarea", m).focus(); return; }
+  if (tipo === "lettera") {
+    if (!confirm("Scrivo la lettera con il modello grande? Ci vogliono alcuni minuti e intanto il PC è più lento.")) return;
+    try { avvisa((await chiama("/api/lettera", { cartella })).messaggio + " Poi leggila qui prima di inviarla."); } catch (e) { avvisa(e.message); }
+    disegna();
+    return;
+  }
+  if (tipo === "descrizione") {
+    const testo = $(".descrizione textarea", scheda).value;
+    try { avvisa((await chiama("/api/descrizione", { cartella, testo })).messaggio); } catch (e) { avvisa(e.message); }
+    disegna();
+    return;
+  }
+  if (tipo === "imparo") {
+    const c = b.dataset.competenza;
+    if (!confirm(`Segno «${c}» come competenza che stai imparando? Nei CV comparirà come «In apprendimento», mai come competenza che hai già.`)) return;
+    try { avvisa((await chiama("/api/imparo", { testo: c })).messaggio); } catch (e) { avvisa(e.message); }
+    disegna();
+    return;
+  }
+  if (tipo === "conosco") {
+    const c = b.dataset.competenza;
+    if (!confirm(`Confermi di conoscere davvero «${c}»? Entrerà nei tuoi CV quando un annuncio la chiede (e potrebbero chiedertela al colloquio).`)) return;
+    try { avvisa((await chiama("/api/conosco", { testo: c })).messaggio); } catch (e) { avvisa(e.message); }
+    disegna();
+    return;
+  }
+  if (tipo === "scarta" && !confirm("Scartare questa candidatura?")) return;
+  if (tipo === "scaduta" && !confirm("L'annuncio non accetta più candidature? La sposto in «Scadute».")) return;
+  const richiesta = tipo === "modifica" ? $(".modifica textarea", scheda).value : "";
+  if (tipo === "conferma") {
+    const x = datiCand.candidature.find((c) => c.cartella === cartella);
+    if (x.come.modo === "email" && !confirm(`Spedisco CV e lettera a ${x.come.dove}?`)) return;
+  }
+  scheda.querySelectorAll("button").forEach((x) => (x.disabled = true));
+  if (tipo === "modifica") avvisa("✍️ Rifaccio la lettera (circa un minuto)…");
+  try { const r = await chiama("/api/azione", { tipo, cartella, richiesta }); avvisa(r.messaggio); if (r.dove && r.stato === "da_inviare_tu") window.open(r.dove, "_blank"); }
+  catch (e) { avvisa(e.message); }
+  disegna();
+}
+
+// ---------- Annunci ----------
+async function vistaAnnunci(el) {
+  const claude = !cfg.ha_cv;  // modalità «Claude» (chi non ha il CV del programma): CV e lettere col proprio Claude
+  const d = await chiama("/api/annunci");
+  const zone = Object.entries(d.per_zona).sort((x, y) => y[1] - x[1]);
+  const lista = d.annunci.filter((a) => !ricerca || (a.titolo + " " + a.azienda + " " + a.luogo).toLowerCase().includes(ricerca.toLowerCase()));
+  el.innerHTML = `
+    <div class="riassunto">${zone.map(([z, n]) => `<div class="numero"><b>${n}</b><span>${esc(z)}</span></div>`).join("")}</div>
+    <div class="comandi"><input type="search" id="cerca" placeholder="Cerca per titolo, azienda o luogo" value="${esc(ricerca)}" style="flex:1;min-width:200px">
+      ${claude ? `<button class="p" id="cerca-nuovi">🔎 Cerca annunci nuovi</button>` : ""}
+      <span class="lavoro">${lista.length} annunci</span></div>
+    ${claude ? `<p class="nascoste">Per CV e lettera: premi «📋 Copia per Claude», apri Claude, allega il tuo CV e incolla. Poi «✓ Mi sono candidata/o».</p>` : ""}
+    <div class="tabella-scorre"><table><thead><tr><th>Annuncio</th><th>Azienda</th><th class="nascondi-telefono">Dove</th><th class="nascondi-telefono">Livello</th><th></th></tr></thead><tbody>
+    ${lista.map((a) => `<tr><td><a href="${esc(a.url)}" target="_blank">${esc(a.titolo)}</a>${(a.avvertenze || []).map((v) => `<div class="avviso">⚠️ ${esc(v)}</div>`).join("")}
+        ${claude && a.candidata_il ? `<div><span class="pillola p-inviata">✓ candidata/o il ${esc(a.candidata_il.split("-").reverse().join("/"))}</span></div>` : ""}</td>
+      <td>${esc(a.azienda || "—")}</td><td class="nascondi-telefono">${esc(a.zona || a.luogo)}</td>
+      <td class="nascondi-telefono">${a.livello === "adatto" ? "adatto a te" : "da valutare"}</td>
+      <td>${claude ? `<button class="p principale" data-claude="${esc(a.id)}" data-url="${esc(a.url)}" title="Copia annuncio e istruzioni: in Claude allega il CV e incolla">📋 Copia per Claude</button>
+        <button class="p" data-candidata="${esc(a.id)}" data-togli="${a.candidata_il ? 1 : ""}">${a.candidata_il ? "Togli il segno" : "✓ Mi sono candidata/o"}</button>`
+      : a.preparata ? `<span class="pillola p-inviata">preparata</span>` : `<button class="p" data-prepara="${esc(a.id)}">Prepara il CV</button>
+        <button class="p principale" data-prepara="${esc(a.id)}" data-lettera="1" title="Modello grande: qualche minuto">CV e lettera</button>`}
+        <button class="p" data-scaduto="${esc(a.id)}" title="Hai aperto l'annuncio e non accetta più candidature">⌛ Scaduto</button></td></tr>`).join("")}
+    </tbody></table></div>`;
+  if (claude) $("#cerca-nuovi", el).addEventListener("click", async (ev) => {
+    ev.target.disabled = true;
+    try { avvisa((await chiama("/api/cerca", {})).messaggio + " Ci vogliono alcuni minuti: poi ricarica la pagina."); } catch (e) { avvisa(e.message); }
+  });
+  el.querySelectorAll("[data-claude]").forEach((b) => b.addEventListener("click", () => perClaude(b.dataset.claude, b.dataset.url)));
+  el.querySelectorAll("[data-candidata]").forEach((b) => b.addEventListener("click", async () => {
+    try { avvisa((await chiama("/api/annuncio_candidata", { id: b.dataset.candidata, togli: !!b.dataset.togli })).messaggio); } catch (e) { avvisa(e.message); }
+    disegna();
+  }));
+  const campo = $("#cerca", el);
+  campo.addEventListener("input", () => { ricerca = campo.value; clearTimeout(campo.t); campo.t = setTimeout(() => { disegna().then(() => { const c = $("#cerca"); c.focus(); c.setSelectionRange(c.value.length, c.value.length); }); }, 300); });
+  el.querySelectorAll("[data-scaduto]").forEach((b) => b.addEventListener("click", async () => {
+    if (!confirm("L'annuncio non accetta più candidature? Lo tolgo dall'elenco.")) return;
+    try { avvisa((await chiama("/api/annuncio_scaduto", { id: b.dataset.scaduto })).messaggio); } catch (e) { avvisa(e.message); }
+    disegna();
+  }));
+  el.querySelectorAll("[data-prepara]").forEach((b) => b.addEventListener("click", async () => {
+    const lettera = !!b.dataset.lettera;
+    if (lettera && !confirm("Preparo CV e lettera con il modello grande? Ci vogliono alcuni minuti e intanto il PC è più lento.")) return;
+    b.disabled = true;
+    try { avvisa((await chiama("/api/prepara_annuncio", { id: b.dataset.prepara, lettera })).messaggio
+                 + (lettera ? " La trovi in Candidature tra qualche minuto: leggi la lettera prima di inviarla." : " La trovi in Candidature tra circa un minuto.")); }
+    catch (e) { avvisa(e.message); }
+  }));
+}
+
+// ---------- Aziende ----------
+async function vistaAziende(el) {
+  const d = await chiama("/api/aziende");
+  const lista = d.aziende.filter((a) => !ricerca || (a.nome + " " + (a.settore || "")).toLowerCase().includes(ricerca.toLowerCase()))
+    .sort((x, y) => (x.scartata - y.scartata) || (y.punteggio - x.punteggio));
+  const voce = (v) => v && v.voto != null ? `${v.voto}` : "—";
+  el.innerHTML = `
+    <div class="comandi"><input type="search" id="cerca" placeholder="Cerca un'azienda" value="${esc(ricerca)}" style="flex:1;min-width:200px">
+      <span class="lavoro">${lista.length} aziende · «dati veri» = quanta parte del punteggio viene da dati veri e non da valori neutri</span></div>
+    <div class="tabella-scorre"><table><thead><tr><th>Azienda</th><th>Punteggio</th><th class="nascondi-telefono">Dati veri</th>
+      <th class="nascondi-telefono">Formazione</th><th class="nascondi-telefono">Stipendio</th><th class="nascondi-telefono">Dimensione</th><th class="nascondi-telefono">Internaz.</th><th>Annunci</th></tr></thead><tbody>
+    ${lista.map((a) => `<tr title="${esc(Object.entries(a.voci || {}).map(([k, v]) => k + ": " + v.perche).join("\n"))}">
+      <td><b>${esc(a.nome)}</b>${a.nuova ? ` <span class="pillola">dagli annunci</span>` : ""}<div class="azienda" style="font-size:13px">${esc(a.settore || "")}${a.dipendenti ? " · " + new Intl.NumberFormat("it-IT", { useGrouping: "always" }).format(a.dipendenti) + " dipendenti" : ""}</div>
+        ${a.scartata ? `<div class="avviso">Scartata: ${esc((a.motivi_scarto || []).join("; "))}</div>` : ""}</td>
+      <td class="num"><b>${a.punteggio}</b><span class="barra-voto"><i style="width:${a.punteggio}%"></i></span></td>
+      <td class="num nascondi-telefono">${a.completezza}%</td>
+      <td class="num nascondi-telefono">${voce(a.voci?.formazione)}</td><td class="num nascondi-telefono">${voce(a.voci?.stipendio)}</td>
+      <td class="num nascondi-telefono">${voce(a.voci?.dimensione)}</td><td class="num nascondi-telefono">${voce(a.voci?.internazionalita)}</td>
+      <td class="num">${a.annunci_nelle_tue_zone || 0}</td></tr>`).join("")}
+    </tbody></table></div>`;
+  const campo = $("#cerca", el);
+  campo.addEventListener("input", () => { ricerca = campo.value; clearTimeout(campo.t); campo.t = setTimeout(() => { disegna().then(() => { const c = $("#cerca"); c.focus(); c.setSelectionRange(c.value.length, c.value.length); }); }, 300); });
+}
+
+disegnaPaesi().then(() => {
+  // senza il CV del programma (chi fa CV e lettere col proprio Claude) si parte dagli annunci
+  if (!cfg.ha_cv) {
+    $('nav button[data-vista="collegamenti"]').hidden = false;
+    // la prima volta (Jooble non ancora collegato) si parte dai collegamenti, poi dagli annunci
+    chiama("/api/collegamenti").then((c) => $(`nav button[data-vista="${Object.entries(c.stato).some(([k, v]) => k.startsWith("jooble") && v) ? "annunci" : "collegamenti"}"]`).click())
+      .catch(() => $('nav button[data-vista="annunci"]').click());
+  }
+  else disegna();
+});
+</script>
+</body>
+</html>

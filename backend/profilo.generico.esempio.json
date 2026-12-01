@@ -1,0 +1,19 @@
+{
+  "nome": "Nome Cognome",
+  "laurea": {"titolo": "Titolo di studio", "ente": "Scuola o università", "data": ""},
+  "lingue": {"italiano": "madrelingua", "inglese": "B1"},
+  "livello": "esperto",
+  "ruoli": [
+    {"it": "impiegata amministrativa", "en": "administrative assistant"},
+    {"it": "addetta contabilità"}
+  ],
+  "parole_ruolo": ["amministrativ*", "contabil*", "segreteria", "back office", "administrative assistant", "accounting"],
+  "parole_escluse": ["stage", "tirocinio", "volontari*", "agente di commercio"],
+  "zone": [
+    {"paese": "it", "luogo": "Milano", "raggio_km": 25, "anche_remoto": true}
+  ],
+  "usa_elenco_aziende": false,
+  "lavoro": {"ibrido": true, "remoto": true, "presenza": true, "contratto": ["tempo indeterminato", "determinato"]},
+  "priorita": {"formazione": 0.25, "stipendio": 0.35, "dimensione": 0.15, "internazionalita": 0.25},
+  "obiettivo": "un lavoro stabile vicino a casa"
+}

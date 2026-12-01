@@ -1,0 +1,25 @@
+{
+  "nome": "Nome Cognome",
+  "laurea": {"titolo": "MSc in Management Engineering", "ente": "Politecnico di Milano", "data": "2026-12-16"},
+  "lingue": {"italiano": "madrelingua", "inglese": "B2"},
+  "ruoli": [
+    {"en": "continuous improvement engineer", "it": "ingegnere miglioramento continuo"},
+    {"en": "lean manufacturing engineer", "it": "lean manufacturing"},
+    {"en": "operational excellence", "it": "operational excellence"},
+    {"en": "process improvement engineer", "it": "ingegnere di processo"},
+    {"en": "industrial engineer", "it": "ingegnere industriale"},
+    {"en": "operations consultant", "it": "consulente operations"},
+    {"en": "graduate programme operations", "it": "graduate program"}
+  ],
+  "zone": [
+    {"paese": "it", "luogo": "Milano", "raggio_km": 35, "anche_remoto": true},
+    {"paese": "it", "luogo": "Monza", "raggio_km": 25, "anche_remoto": true},
+    {"paese": "ch", "luogo": "Lugano", "raggio_km": 40, "anche_remoto": true},
+    {"paese": "ch", "luogo": "Zurich", "raggio_km": 40, "anche_remoto": true},
+    {"paese": "gb", "luogo": "London", "raggio_km": 40, "anche_remoto": true},
+    {"paese": "us", "luogo": "", "raggio_km": 0, "anche_remoto": true}
+  ],
+  "lavoro": {"ibrido": true, "remoto": true, "presenza": true, "contratto": ["tempo indeterminato", "determinato", "stage retribuito", "graduate program"]},
+  "priorita": {"formazione": 0.3, "stipendio": 0.25, "dimensione": 0.2, "internazionalita": 0.25},
+  "obiettivo": "crescere il più possibile"
+}
