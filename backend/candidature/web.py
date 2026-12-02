@@ -125,7 +125,7 @@ def annunci():
             continue
         if not an.pertinente(a) or not impostazioni.nel_paese_attivo(adatta.paese_annuncio(a), attivi):
             continue
-        out.append({k: a.get(k) for k in ("fonte", "id", "azienda", "titolo", "luogo", "url", "data", "livello", "avvertenze", "stipendio_annuo_eur")}
+        out.append({k: a.get(k) for k in ("fonte", "id", "azienda", "titolo", "luogo", "url", "data", "livello", "avvertenze", "stipendio_annuo_eur", "sito_origine")}
                    | {"zona": (a.get("zona") or {}).get("zona"), "paese": adatta.paese_annuncio(a), "preparata": c4._nome_cartella(a) in fatti,
                       "candidata_il": (segnati.get(scadenze.chiave(a)) or {}).get("quando")})
     out.sort(key=lambda x: (bool(x["candidata_il"]), c4.PRIORITA_PAESE.get(x["paese"], 9), x["livello"] != "adatto", x["azienda"] or ""))

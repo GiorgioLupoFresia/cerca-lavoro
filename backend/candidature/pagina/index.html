@@ -130,6 +130,19 @@ async function copia(testo) {
   $("textarea", d).select();
 }
 
+// 02/12: alcuni siti da cui Jooble prende gli annunci (joboru.com, quasi tutti quelli svizzeri) dal link portano a una pagina di
+// ricerca e non all'annuncio. «Trova l'annuncio» = ricerca Google del titolo esatto e dell'azienda: di solito è il primo risultato.
+const PORTALI_DI_RICERCA = ["joboru.com"];
+function trova(a, testo = "🔍 trova l'annuncio") {
+  const titolo = String(a.titolo || "").split(" | ")[0].trim();
+  const q = `"${titolo}"` + (a.azienda ? ` "${a.azienda}"` : "");
+  return `<a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" title="Cerca su Google il titolo esatto e l'azienda">${testo}</a>`;
+}
+function avvisoRicerca(a) {
+  return PORTALI_DI_RICERCA.includes(a.sito_origine)
+    ? `<div class="avviso">🔍 Il link di questo annuncio (da ${esc(a.sito_origine)}) porta a una pagina di ricerca, non all'annuncio: ${trova(a, "trova l'annuncio con Google ↗")}</div>` : "";
+}
+
 function finestra(html) {
   const d = document.createElement("div");
   d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px";
@@ -140,12 +153,12 @@ function finestra(html) {
 
 // «Copia per Claude»: se dell'annuncio c'è solo il riassunto, prima si va all'annuncio a copiare la descrizione completa
 // (come per le candidature del programma), altrimenti CV e lettera vengono generici
-async function perClaude(id, url) {
+async function perClaude(id, url, dati = {}) {
   let r;
   try { r = await chiama("/api/per_claude", { id }); } catch (e) { avvisa(e.message); return; }
   if (r.completa) { copia(r.testo); return; }
   const d = finestra(`<b>Di questo annuncio c'è solo il riassunto</b>
-    <p class="mancanti">Senza la descrizione completa CV e lettera vengono generici. 1) <a href="${esc(url)}" target="_blank">Apri l'annuncio ↗</a>
+    <p class="mancanti">Senza la descrizione completa CV e lettera vengono generici. 1) <a href="${esc(url)}" target="_blank">Apri l'annuncio ↗</a> (se porta a una pagina di ricerca: ${trova(dati)})
       2) seleziona e copia tutta la descrizione (mansioni, requisiti…) 3) incollala qui sotto.</p>
     <textarea style="min-height:35vh" placeholder="Incolla qui tutta la descrizione dell'annuncio"></textarea>
     <div class="azioni"><button class="p principale" data-ok>📋 Salva e copia per Claude</button>
@@ -286,11 +299,12 @@ function schedaCand(x) {
       ${x.sollecito ? `<span class="pillola p-da_inviare_tu">⏰ da sollecitare</span>` : ""}
     </div>
     ${(a.avvertenze || []).map((v) => `<div class="avviso">⚠️ ${esc(v)}</div>`).join("")}
+    ${avvisoRicerca(a)}
     ${a.descrizione === "riassunto" && x.stato === "da_rivedere" ? `<div class="avviso">📋 Di questo annuncio c'è solo il riassunto, quindi nel CV mancano le sue parole chiave.
-      <a href="${esc(a.url)}" target="_blank">Apri l'annuncio ↗</a>, copia tutta la descrizione e incollala qui sotto.</div>` : ""}
+      <a href="${esc(a.url)}" target="_blank">Apri l'annuncio ↗</a> (o ${trova(a)}), copia tutta la descrizione e incollala qui sotto.</div>` : ""}
     ${(pc.presenti || []).length ? `<div class="mancanti">Nel CV con le parole dell'annuncio: ${pc.presenti.map((m) => `<span class="etichetta">✓ ${esc(m)}</span>`).join("")}</div>` : ""}
     ${(pc.mancanti || []).length ? `<div class="mancanti">L'annuncio chiede anche: ${pc.mancanti.map((m) => `<button class="etichetta" style="cursor:pointer;background:none;color:inherit" data-azione="conosco" data-c="${x.cartella}" data-competenza="${esc(m)}" title="Clicca se la conosci davvero">${esc(m)} · la conosco</button><button class="etichetta" style="cursor:pointer;background:none;color:inherit" data-azione="imparo" data-c="${x.cartella}" data-competenza="${esc(m)}" title="La stai imparando: nel CV come «In apprendimento»">la sto imparando</button>`).join("")} — non nel tuo CV: scegli solo se è vero, e rifaccio il CV.</div>` : ""}
-    <div class="mancanti">${esc(x.come.spiegazione)}${x.come.dove ? ` <a href="${esc(x.come.dove)}" target="_blank">${x.come.modo === "email" ? esc(x.come.dove) : "annuncio ↗"}</a>` : ""}</div>
+    <div class="mancanti">${esc(x.come.spiegazione)}${x.come.dove ? ` <a href="${esc(x.come.dove)}" target="_blank">${x.come.modo === "email" ? esc(x.come.dove) : "annuncio ↗"}</a>` : ""}${x.come.modo === "email" ? "" : ` · ${trova(a)}`}</div>
     ${x.modifica ? `<div class="mancanti">✏️ Lettera rifatta con la tua richiesta: «${esc(x.modifica)}»</div>` : ""}
     ${x.ha_lettera ? `<details><summary>Leggi la lettera</summary><pre class="lettera">${esc(x.lettera)}</pre></details>` : ""}
     <div class="azioni">${pdf}${pulsanti}</div>
@@ -358,7 +372,9 @@ async function vistaAnnunci(el) {
       <span class="lavoro">${lista.length} annunci</span></div>
     ${claude ? `<p class="nascoste">Per CV e lettera: premi «📋 Copia per Claude», apri Claude, allega il tuo CV e incolla. Poi «✓ Mi sono candidata/o».</p>` : ""}
     <div class="tabella-scorre"><table><thead><tr><th>Annuncio</th><th>Azienda</th><th class="nascondi-telefono">Dove</th><th class="nascondi-telefono">Livello</th><th></th></tr></thead><tbody>
-    ${lista.map((a) => `<tr><td><a href="${esc(a.url)}" target="_blank">${esc(a.titolo)}</a>${(a.avvertenze || []).map((v) => `<div class="avviso">⚠️ ${esc(v)}</div>`).join("")}
+    ${lista.map((a) => `<tr><td><a href="${esc(a.url)}" target="_blank">${esc(a.titolo)}</a>
+        ${PORTALI_DI_RICERCA.includes(a.sito_origine) ? "" : `<span style="font-size:13px"> · ${trova(a)}</span>`}
+        ${(a.avvertenze || []).map((v) => `<div class="avviso">⚠️ ${esc(v)}</div>`).join("")}${avvisoRicerca(a)}
         ${claude && a.candidata_il ? `<div><span class="pillola p-inviata">✓ candidata/o il ${esc(a.candidata_il.split("-").reverse().join("/"))}</span></div>` : ""}</td>
       <td>${esc(a.azienda || "—")}</td><td class="nascondi-telefono">${esc(a.zona || a.luogo)}</td>
       <td class="nascondi-telefono">${a.livello === "adatto" ? "adatto a te" : "da valutare"}</td>
@@ -372,7 +388,7 @@ async function vistaAnnunci(el) {
     ev.target.disabled = true;
     try { avvisa((await chiama("/api/cerca", {})).messaggio + " Ci vogliono alcuni minuti: poi ricarica la pagina."); } catch (e) { avvisa(e.message); }
   });
-  el.querySelectorAll("[data-claude]").forEach((b) => b.addEventListener("click", () => perClaude(b.dataset.claude, b.dataset.url)));
+  el.querySelectorAll("[data-claude]").forEach((b) => b.addEventListener("click", () => perClaude(b.dataset.claude, b.dataset.url, d.annunci.find((a) => String(a.id) === b.dataset.claude))));
   el.querySelectorAll("[data-candidata]").forEach((b) => b.addEventListener("click", async () => {
     try { avvisa((await chiama("/api/annuncio_candidata", { id: b.dataset.candidata, togli: !!b.dataset.togli })).messaggio); } catch (e) { avvisa(e.message); }
     disegna();
