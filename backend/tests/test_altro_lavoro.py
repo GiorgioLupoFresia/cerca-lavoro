@@ -29,6 +29,12 @@ def test_senza_parole_restano_le_regole_del_titolare(tmp_path, monkeypatch):
     assert not an.pertinente({"titolo": "Educatrice asilo nido"})
 
 
+def test_siti_esclusi():
+    a = {"titolo": "Continuous Improvement Engineer"}
+    assert an.pertinente(a)
+    assert not an.pertinente(a | {"sito_origine": "joboru.com"})
+
+
 def test_livelli():
     assert pr.livello("Senior Accountant", quale="neolaureato") == "troppo_alto"
     assert pr.livello("Senior Accountant", quale="esperto") == "adatto"

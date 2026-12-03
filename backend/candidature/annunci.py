@@ -126,10 +126,17 @@ TEDESCO = re.compile(r"(?i)\b(und|wir|sie|ihre|mit|für|aufgaben|erfahrung|kennt
 FRANCESE = re.compile(r"(?i)\b(nous|vous|votre|avec|pour|expérience|compétences|français|poste)\b")
 
 
+# 02/12: siti da cui Jooble prende annunci che non servono: joboru.com (quasi tutti gli svizzeri) ha link che portano a una
+# pagina di ricerca e annunci spesso fuori luogo (es. uno «a Zurigo» che è a Potsdam). Si scartano sempre.
+SITI_ESCLUSI = {"joboru.com"}
+
+
 def pertinente(a: dict) -> bool:
     """L'annuncio riguarda il lavoro cercato, dal titolo. Con «parole_ruolo» nel profilo (01/12, per chi cerca un altro lavoro):
     il titolo deve contenerne una e nessuna delle «parole_escluse». Senza: le regole del titolare (continuous improvement /
     operations; per «graduate» serve anche l'area nel testo)."""
+    if (a.get("sito_origine") or "").strip().lower() in SITI_ESCLUSI:
+        return False
     t = a.get("titolo") or ""
     p = pr.attivo()
     proprie = pr.regex_da_parole(p.get("parole_ruolo"))
